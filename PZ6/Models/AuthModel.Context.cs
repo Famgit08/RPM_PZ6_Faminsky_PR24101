@@ -39,5 +39,6 @@ namespace PZ6.Models
         public virtual DbSet<PaymentStatuses> PaymentStatuses { get; set; }
         public virtual DbSet<PaymentTypes> PaymentTypes { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public virtual DbSet<LoginHistory> LoginHistory { get; set; }
     }
 }

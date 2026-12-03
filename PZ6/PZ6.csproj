@@ -113,6 +113,9 @@
     <Compile Include="Models\ContractStatuses.cs">
       <DependentUpon>AuthModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\LoginHistory.cs">
+      <DependentUpon>AuthModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Autho.xaml.cs">
       <DependentUpon>Autho.xaml</DependentUpon>
     </Compile>

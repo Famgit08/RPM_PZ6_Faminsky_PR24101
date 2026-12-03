@@ -16,11 +16,19 @@
             <TextBlock Text="Пароль:"/>
             <PasswordBox x:Name="txtPassword"/>
 
+            <!-- Чекбокс для показа пароля -->
+            <CheckBox x:Name="chkShowPassword" Content="Показать пароль" Checked="chkShowPassword_Checked" Unchecked="chkShowPassword_Unchecked" Margin="5"/>
+
+            <!-- Блок с капчей -->
             <TextBlock x:Name="tblCaptcha" Text="Введите капчу:" Visibility="Hidden"/>
-            <TextBox x:Name="tbCaptcha" Visibility="Hidden"/>
-            <TextBlock x:Name="tbiCaptcha" Visibility="Hidden" 
-                       TextDecorations="Strikethrough" FontWeight="Bold" FontSize="18" 
-                       HorizontalAlignment="Center" Margin="5"/>
+            <StackPanel Orientation="Horizontal" x:Name="spCaptcha" Visibility="Hidden">
+                <TextBox x:Name="tbCaptcha" Width="100"/>
+                <Button x:Name="btnRefreshCaptcha" Content="↻" Width="30" Height="25" Click="btnRefreshCaptcha_Click" Margin="5,0,0,0"/>
+            </StackPanel>
+            <TextBlock x:Name="tbiCaptcha" Visibility="Hidden" TextDecorations="Strikethrough" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" Margin="5"/>
+
+            <!-- Индикатор блокировки -->
+            <TextBlock x:Name="tblTimer" Visibility="Hidden" Foreground="Red" FontWeight="Bold" TextAlignment="Center" Margin="5"/>
 
             <StackPanel Orientation="Horizontal" Height="80" HorizontalAlignment="Center">
                 <Button x:Name="btnEnterGuests" Content="Войти как гость" Click="btnEnterGuests_Click"/>
