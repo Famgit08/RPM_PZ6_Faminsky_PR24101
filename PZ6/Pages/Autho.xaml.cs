@@ -20,6 +20,22 @@ namespace PZ6.Pages
             InitializeComponent();
         }
 
+        private void Page_Unloaded(object sender, RoutedEventArgs e)
+        {
+            if (lockoutTimer != null)
+            {
+                lockoutTimer.Stop();
+            }
+        }
+
+        private void chkShowPassword_Checked(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void chkShowPassword_Unchecked(object sender, RoutedEventArgs e)
+        {
+        }
+
         private void GenerateCaptcha()
         {
             tblCaptcha.Visibility = Visibility.Visible;
@@ -87,6 +103,7 @@ namespace PZ6.Pages
                 btnRefreshCaptcha.IsEnabled = true;
 
                 failedAttempts = 0;
+                lockoutCount = 0;
 
                 tblCaptcha.Visibility = Visibility.Hidden;
                 spCaptcha.Visibility = Visibility.Hidden;
@@ -106,6 +123,24 @@ namespace PZ6.Pages
             if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password))
             {
                 MessageBox.Show("Введите логин и пароль");
+                return;
+            }
+
+            TimeSpan now = DateTime.Now.TimeOfDay;
+            if (now < new TimeSpan(10, 0, 0) || now > new TimeSpan(19, 0, 0))
+            {
+                MessageBox.Show("Доступ запрещен. Рабочее время системы: с 10:00 до 19:00");
+
+                LeasingCompanyEntities dbLog = Helper.GetContext();
+                LoginHistory historyLog = new LoginHistory
+                {
+                    UserLogin = login,
+                    AttemptTime = DateTime.Now,
+                    IsSuccess = false,
+                    FailReason = "Попытка входа в нерабочее время"
+                };
+                dbLog.LoginHistory.Add(historyLog);
+                dbLog.SaveChanges();
                 return;
             }
 
@@ -185,7 +220,14 @@ namespace PZ6.Pages
 
         private void btnEnterGuests_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Вход как гость");
+            TimeSpan now = DateTime.Now.TimeOfDay;
+            if (now < new TimeSpan(10, 0, 0) || now > new TimeSpan(19, 0, 0))
+            {
+                MessageBox.Show("Доступ запрещен. Рабочее время системы: с 10:00 до 19:00");
+                return;
+            }
+
+            NavigationService.Navigate(new Client(null, "Гость"));
         }
     }
 }

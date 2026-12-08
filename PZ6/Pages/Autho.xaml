@@ -1,8 +1,9 @@
 ﻿<Page x:Class="PZ6.Pages.Autho"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      Title="Autho" Background="White">
-    <Grid>
+      Title="Autho"
+      Unloaded="Page_Unloaded">
+<Grid Background="White">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="260"/>
             <ColumnDefinition Width="*"/>
@@ -16,10 +17,8 @@
             <TextBlock Text="Пароль:"/>
             <PasswordBox x:Name="txtPassword"/>
 
-            <!-- Чекбокс для показа пароля -->
             <CheckBox x:Name="chkShowPassword" Content="Показать пароль" Checked="chkShowPassword_Checked" Unchecked="chkShowPassword_Unchecked" Margin="5"/>
 
-            <!-- Блок с капчей -->
             <TextBlock x:Name="tblCaptcha" Text="Введите капчу:" Visibility="Hidden"/>
             <StackPanel Orientation="Horizontal" x:Name="spCaptcha" Visibility="Hidden">
                 <TextBox x:Name="tbCaptcha" Width="100"/>
@@ -27,7 +26,6 @@
             </StackPanel>
             <TextBlock x:Name="tbiCaptcha" Visibility="Hidden" TextDecorations="Strikethrough" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" Margin="5"/>
 
-            <!-- Индикатор блокировки -->
             <TextBlock x:Name="tblTimer" Visibility="Hidden" Foreground="Red" FontWeight="Bold" TextAlignment="Center" Margin="5"/>
 
             <StackPanel Orientation="Horizontal" Height="80" HorizontalAlignment="Center">

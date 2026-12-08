@@ -3,6 +3,33 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Title="Client">
     <Grid Background="White">
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="lblGreeting" 
+               Grid.Row="0" 
+               FontSize="24" 
+               FontWeight="Bold" 
+               Margin="20,20,20,10"
+               Text="Загрузка..."/>
+
+        <TextBlock x:Name="lblTimer" 
+               Grid.Row="1" 
+               FontSize="16" 
+               Foreground="DarkGreen"
+               Margin="20,0,20,20"
+               Text="До конца смены: --:--:--"/>
+
+        <Button x:Name="btnLogout" 
+            Grid.Row="2" 
+            Content="Выйти" 
+            Width="150" Height="40" 
+            HorizontalAlignment="Left" 
+            VerticalAlignment="Bottom" 
+            Margin="20" 
+            Click="btnLogout_Click"/>
     </Grid>
 </Page>
